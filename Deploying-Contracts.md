@@ -1,5 +1,3 @@
-## Deployment Guide
-
 ## Xnet Process
 
 1. Grab the latest release
