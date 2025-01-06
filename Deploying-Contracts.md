@@ -20,12 +20,10 @@
 > To step through this process you’ll need to start the docker container via `yarn` script or `docker-compose up`. Please be be sure to do this before you continue on.
 
 1. **Create code bundles**
-
+  - From the root directory, run the following:
 ```sh
 dapp-ertp-airdrop/contract $ agoric run ./scripts/build-it.js
 ```
-
-- 
   - The command above should result in the following contents being printed to your console:
 
 ```
@@ -64,12 +62,15 @@ Remember to install bundles before submitting the proposal:
 ~/dapp-airdrop/contract $ cp ~/.agoric/cache/b1-{dee9*,98815f9*}.json $(pwd)
 ```
 
-### 3. Prepare docker container for contract installation and deployment
+3. Invoke CoreEval within docker shell
+  - run `yarn run docker:bash` 
 
-1. run `yarn run docker:bash` 
-2. from within the docker container, run:
-
-```
+```sh
+# cd into working directory
 $ cd workspace/contract
+# if deploying from a key that agd is unaware of, then first carry out test interactions (options)
+$ make mintk4
+# run CoreEval deploy script
 $ /workspace/contract agd tx gov submit-proposal swingset-core-eval startAirdrop-permit.json startAirdrop.js --title="Enable tribblesAirdrop contract" --description="Evaluate startAirdrop.js" --deposit=1000000ubld --gas=auto --gas-adjustment=1.2 --from user1 --keyring-backend=test --chain-id=agoriclocal --yes -b block
 ```
+
